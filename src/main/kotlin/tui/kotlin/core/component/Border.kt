@@ -4,7 +4,7 @@ import tui.kotlin.Arrangement
 import tui.kotlin.Offset
 import tui.kotlin.RawContent
 import tui.kotlin.exception.BorderException
-import tui.kotlin.navigation.Cursor
+import tui.kotlin.control.Cursor
 import tui.kotlin.style.CharStyle
 import tui.kotlin.Color
 
@@ -31,7 +31,7 @@ internal class Border(
     val dimension: Pair<Int, Int>
 ) {
 
-    private val cursorNav = Cursor()
+    private val cursorNav = Cursor
 
     fun buildBorder(arrangement: Arrangement): RawContent {
 
@@ -88,27 +88,17 @@ internal class Border(
         }
     }
 
-
-// -----------------------------------------------------------
-// border builder method
-//
-//
-
-// full border line
-//
-//
-    fun buildBorderLine(): RawContent {
+/**
+ * border builder method
+ */
+    private fun buildBorderLine(): RawContent {
         return RawContent().apply {
             add(buildHorizontalLine().content)
             add(buildVerticalLine().content)
         }
     }
 
-
-// horizontal border line
-//
-//
-    fun buildHorizontalLine(): RawContent {
+    private fun buildHorizontalLine(): RawContent {
 
         val horizontalLine = charHorizontal.toString().repeat(dimension.second)
 
@@ -120,7 +110,7 @@ internal class Border(
         }
     }
 
-    fun buildTopLine(): RawContent {
+    private fun buildTopLine(): RawContent {
 
         val horizontalLine = charHorizontal.toString().repeat(dimension.second)
 
@@ -130,7 +120,7 @@ internal class Border(
         }
     }
 
-    fun buildBottomLine(): RawContent {
+    private fun buildBottomLine(): RawContent {
 
         val horizontalLine = charHorizontal.toString().repeat(dimension.second)
 
@@ -140,11 +130,7 @@ internal class Border(
         }
     }
 
-
-// vertical border line
-//
-//
-    fun buildVerticalLine(): RawContent {
+    private fun buildVerticalLine(): RawContent {
 
         val rawContent = RawContent()
 
@@ -166,7 +152,7 @@ internal class Border(
         }
     }
 
-    fun buildLeftLine(): RawContent {
+    private fun buildLeftLine(): RawContent {
 
         val rawContent = RawContent()
 
@@ -185,7 +171,7 @@ internal class Border(
         }
     }
 
-    fun buildRightLine(): RawContent {
+    private fun buildRightLine(): RawContent {
 
         val rawContent = RawContent()
 
@@ -204,15 +190,10 @@ internal class Border(
         }
     }
 
-// -----------------------------------------------------------
-// side char border
-//
-//
-
-// add left side
-//
-//
-    fun addLeftSide(): RawContent {
+/**
+ * side char border
+ */
+    private fun addLeftSide(): RawContent {
         return RawContent().apply {
             add(cursorNav.moveTo(Offset(1, 1)))
             add(charTopLeft)
@@ -221,11 +202,7 @@ internal class Border(
         }
     }
 
-
-// add right side
-//
-//
-    fun addRightSide(): RawContent {
+    private fun addRightSide(): RawContent {
         return RawContent().apply {
             add(cursorNav.moveTo(Offset(1, dimension.second)))
             add(charTopRight)
@@ -234,11 +211,7 @@ internal class Border(
         }
     }
 
-
-// add top side
-//
-//
-    fun addTopSide(): RawContent {
+    private fun addTopSide(): RawContent {
         return RawContent().apply {
             add(cursorNav.moveTo(Offset(1, 1)))
             add(charTopLeft)
@@ -247,11 +220,7 @@ internal class Border(
         }
     }
 
-
-// add bottom side
-//
-//
-    fun addBottomSide(): RawContent {
+    private fun addBottomSide(): RawContent {
         return RawContent().apply {
             add(cursorNav.moveTo(Offset(dimension.first, 1)))
             add(charBottomLeft)

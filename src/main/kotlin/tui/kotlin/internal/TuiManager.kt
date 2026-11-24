@@ -4,14 +4,14 @@ import tui.kotlin.TermManager
 import tui.kotlin.core.Layout
 import tui.kotlin.core.component.Box
 import tui.kotlin.core.component.Column
-import tui.kotlin.navigation.Cursor
+import tui.kotlin.control.Cursor
 import tui.kotlin.Color
 import java.io.FileWriter
 import java.io.IOException
 
 class TuiManager(
 
-    val cursor: Cursor = Cursor()
+    val cursor: Cursor = Cursor
 
 ) {
 

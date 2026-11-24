@@ -1,4 +1,4 @@
-package tui.kotlin.navigation
+package tui.kotlin.control
 
 import tui.kotlin.Offset
 import tui.kotlin.AnsiEscape

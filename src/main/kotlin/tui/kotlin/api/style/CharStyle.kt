@@ -1,7 +1,7 @@
 package tui.kotlin.style
 
 import tui.kotlin.Color
-import tui.kotlin.AnsiEscape
+import tui.kotlin.control.LiteralCharStyle
 
 class CharStyle {
 

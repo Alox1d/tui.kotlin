@@ -1,4 +1,4 @@
-package tui.kotlin.style
+package tui.kotlin.control
 
 import tui.kotlin.Color
 import tui.kotlin.AnsiEscape

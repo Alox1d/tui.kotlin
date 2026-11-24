@@ -1,9 +1,8 @@
-package tui.kotlin.navigation
+package tui.kotlin.control
 
 import tui.kotlin.Offset
-import tui.kotlin.AnsiEscape
 
-class Cursor {
+object Cursor {
 
     fun saveCursor() = LiteralCursor.SAVE_CURSOR
 

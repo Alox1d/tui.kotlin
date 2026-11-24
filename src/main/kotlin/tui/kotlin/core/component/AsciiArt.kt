@@ -2,7 +2,7 @@ package tui.kotlin.core.component
 
 import tui.kotlin.Offset
 import tui.kotlin.RawContent
-import tui.kotlin.navigation.Cursor
+import tui.kotlin.control.Cursor
 import tui.kotlin.style.CharStyle
 import tui.kotlin.Color
 
@@ -16,7 +16,7 @@ class AsciiArt(
 
 ) {
 
-    private val cursorNav = Cursor()
+    private val cursorNav = Cursor
 
     private val charStyle = CharStyle()
 
