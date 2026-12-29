@@ -70,6 +70,16 @@ class ReminderTest {
     }
 
     @Test
+    fun aLongerReplacementClearsThePreviewAndExplainsTheLimit() {
+        val valid = "🎸 Guitar lesson tomorrow at 7pm"
+        assertEquals(32, valid.length)
+        assertNull(enter(valid, "🎸 Guitar lessons tomorrow at 7pm", ""))
+        assertContains(frames[1], "When:")
+        assertContains(frames[2], "32 UTF-16")
+        assertFalse("When:" in frames[2])
+    }
+
+    @Test
     fun terminalControlsNeverReachTheWidgets() {
         assertNull(enter("\u001B[2JPay rent tomorrow at 7pm", ""))
         assertFalse(frames.any { "\u001B[2J" in it })
